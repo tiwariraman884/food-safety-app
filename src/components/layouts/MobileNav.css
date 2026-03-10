@@ -1,0 +1,119 @@
+/* MobileNav Institutional Design System */
+/* Color Palette:
+   Primary: Deep Navy Blue (#0B1C2D / #102A43)
+   Secondary: Pure White (#FFFFFF)
+   Accent: Institutional Orange (#F36C21)
+   Supporting: Slate Gray / Muted Steel
+*/
+
+/* Navigation Link Base Style */
+.nav-link {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium 
+         transition-all duration-300 ease-in-out
+         hover:bg-[#0B1C2D]/10 hover:text-[#0B1C2D]
+         focus:outline-none focus:ring-2 focus:ring-[#0B1C2D]/50 focus:bg-[#0B1C2D]/10
+         active:scale-[0.98];
+}
+
+/* Active/Selected Link State */
+.nav-link.active {
+  @apply bg-[#F36C21]/15 text-[#0B1C2D] border-l-4 border-[#F36C21];
+}
+
+/* Hamburger Menu Animation Classes */
+.hamburger-icon {
+  @apply relative flex flex-col justify-between w-6 h-5 cursor-pointer;
+}
+
+.hamburger-icon span {
+  @apply w-full h-0.5 bg-foreground rounded-full transition-all duration-300 ease-in-out;
+}
+
+.hamburger-icon.open span:nth-child(1) {
+  @apply rotate-45 translate-y-2;
+}
+
+.hamburger-icon.open span:nth-child(2) {
+  @apply opacity-0;
+}
+
+.hamburger-icon.open span:nth-child(3) {
+  @apply -rotate-45 -translate-y-2;
+}
+
+/* Drawer Backdrop Overlay */
+.drawer-overlay {
+  @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-40 
+         transition-opacity duration-300 ease-in-out;
+}
+
+/* Smooth slide-in animation for drawer */
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.drawer-content {
+  animation: slideInFromRight 0.3s ease-in-out forwards;
+}
+
+/* Stagger animation for nav items */
+.nav-item-stagger {
+  opacity: 0;
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.nav-item-stagger:nth-child(1) { animation-delay: 0.05s; }
+.nav-item-stagger:nth-child(2) { animation-delay: 0.1s; }
+.nav-item-stagger:nth-child(3) { animation-delay: 0.15s; }
+.nav-item-stagger:nth-child(4) { animation-delay: 0.2s; }
+.nav-item-stagger:nth-child(5) { animation-delay: 0.25s; }
+.nav-item-stagger:nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Emergency Button Pulse */
+.emergency-btn {
+  @apply relative overflow-hidden;
+}
+
+.emergency-btn::before {
+  content: '';
+  @apply absolute inset-0 bg-white/20 translate-y-full transition-transform duration-300;
+}
+
+.emergency-btn:hover::before {
+  @apply translate-y-0;
+}
+
+/* Scrollbar styling for mobile nav - Institutional Design */
+.mobile-nav-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.mobile-nav-scroll::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.mobile-nav-scroll::-webkit-scrollbar-thumb {
+  @apply bg-slate-400/20 rounded-full;
+}
+
+.mobile-nav-scroll::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400/40;
+}
